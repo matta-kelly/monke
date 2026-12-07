@@ -73,4 +73,4 @@ The image installs `/usr/bin/monke`. A person calls it by another name with a sy
 
 ## Checks
 
-`just check` runs `scripts/check.sh`: the note lint (basis), shellcheck, and the tests in `.tests/`. The tests run every command with stub tools, so nothing touches the machine, the network or a vault.
+`just check` runs `scripts/check.sh`: shellcheck and the tests in `.tests/`. The tests run every command with stub tools, so nothing touches the machine, the network or a vault.

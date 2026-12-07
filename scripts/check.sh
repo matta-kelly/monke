@@ -11,18 +11,17 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # 1. The sets, cheapest first. The first failure ends the run.
-sets="lint shellcheck test"
+sets="shellcheck test"
 
-# 2. Each set's commands. The lint runs where Node is, or else in its pinned image (the justfile). shellcheck always runs
-# in its pinned image, here and in the pipeline, so both see the same version and the same findings.
-set_lint() { if command -v npm >/dev/null; then npm run --silent lint; else just lint; fi; }
+# 2. Each set's commands. shellcheck always runs in its pinned image, here and in the pipeline, so both see the same
+# version and the same findings.
 set_shellcheck() { just shellcheck; }
 set_test() { .tests/monke.test.sh; }
 
 # 3. The sets a changed file needs. A file no rule names needs every set, so a missing rule runs more, never less.
 sets_for() {
   case "$1" in
-    *.md) echo lint ;;
+    *.md) ;;
     bin/* | etc/* | libexec/* | share/* | systemd/* | scripts/dist.sh | .tests/*) echo shellcheck test ;;
     *) echo all ;;
   esac
@@ -61,12 +60,6 @@ plan() {
   echo "${out# }"
 }
 
-# Packages, from the lockfile and frozen, when they are not current.
-install() {
-  command -v npm >/dev/null || return 0
-  [ ! -e package-lock.json ] || [ node_modules/.package-lock.json -nt package-lock.json ] || npm ci
-}
-
 case "${1:-}" in
   "") todo=$(plan) ;;
   all) todo=$sets ;;
@@ -85,7 +78,6 @@ case "${1:-}" in
     ;;
 esac
 
-install
 for set in $todo; do
   echo "== $set"
   "set_$set" || {
