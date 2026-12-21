@@ -66,7 +66,7 @@ The image installs `/usr/bin/monke`. A person calls it by another name with a sy
 ## How the image ships it
 
 - a tag `v*` runs `release.yml`: `scripts/dist.sh` lays the files out at their paths under `/` in `monke.tar.gz`, with `SHA256SUMS`, and makes a GitHub release
-	- `/usr/bin/monke`, `/usr/libexec/monke-model-fetch`, `/usr/lib/systemd/system/monke-model.service`, `/usr/share/monke/`, `/etc/monke/config`
+	- `/usr/bin/monke`, `/usr/libexec/monke-model-fetch`, `/usr/libexec/monke-keys`, `/usr/lib/systemd/system/monke-model.service`, `/usr/share/monke/`, `/etc/monke/config`
 	- this note, at `/usr/share/doc/monkeyworks/monke.md`, beside the machine's docs
 - the monkeyimage recipe's `monke` stage takes the latest release at each build and checks it against its `SHA256SUMS`, so a new tag reaches the image at the next daily build
 - the image also carries llama-server, from llama.cpp's own CPU build in its `llama.cpp` stage, and enables `monke-model.service`
